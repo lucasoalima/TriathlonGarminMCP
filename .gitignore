@@ -22,3 +22,16 @@ mobile/android/capacitor-cordova-android-plugins/build/
 .DS_Store
 Thumbs.db
 docs/readme-preview.html
+
+# Environment and credentials
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+keystore.properties
+local.properties
+credentials.json
+secrets.json
