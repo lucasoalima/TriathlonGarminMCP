@@ -7,7 +7,7 @@
     "android": "cap open android"
   },
   "dependencies": {
-    "@capacitor/android": "^7.0.0",
+    "@capacitor/android": "^7.6.9",
     "@capacitor/core": "^7.0.0",
     "@kiwi-health/capacitor-health-connect": "^0.0.42"
   },
