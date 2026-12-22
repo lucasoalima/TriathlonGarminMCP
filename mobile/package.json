@@ -9,7 +9,7 @@
   "dependencies": {
     "@capacitor/android": "^7.6.9",
     "@capacitor/core": "^7.0.0",
-    "@kiwi-health/capacitor-health-connect": "^0.0.42"
+    "@kiwi-health/capacitor-health-connect": "^0.0.43"
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.0"
