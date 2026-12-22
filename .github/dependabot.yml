@@ -4,7 +4,7 @@ updates:
     directories: ["/", "/app", "/mobile", "/packages/api", "/packages/shared"]
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 2
+    open-pull-requests-limit: 0
     groups:
       version-patch-minor:
         applies-to: "version-updates"
@@ -22,7 +22,7 @@ updates:
     directories: ["/mobile/android"]
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 2
+    open-pull-requests-limit: 0
     groups:
       version-patch-minor:
         applies-to: "version-updates"
