@@ -28,5 +28,12 @@ jobs:
         run: |
           pr=$(gh pr view "$PR_URL" --json state,headRefOid,isDraft)
           jq -e --arg head "$HEAD_SHA" '.state == "OPEN" and .headRefOid == $head and .isDraft == false' <<< "$pr" >/dev/null || exit 0
+          # --auto only waits for CI when main has required checks; without them it merges untested.
+          classic=$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.protection.required_status_checks.contexts | length')
+          rules=$(gh api "repos/$GITHUB_REPOSITORY/rules/branches/main" --jq '[.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[]] | length')
+          if [ "$((classic + rules))" -eq 0 ]; then
+            echo "::notice::main has no required checks; this update needs manual review."
+            exit 0
+          fi
           gh api --silent --method POST "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews" -f event=APPROVE -f "commit_id=$HEAD_SHA"
           gh pr merge "$PR_URL" --auto --merge --match-head-commit "$HEAD_SHA"
